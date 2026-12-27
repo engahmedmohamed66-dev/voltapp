@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0B1120" />
+  <link rel="icon" type="image/png" href="icon.png" />
+  <title>Voltra</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <img src="icon.png" alt="Voltra" style="width:28px; height:28px; border-radius:8px; display:block;" />
+      <span class="brand-title" id="app-title">Voltra</span>
+      <span class="badge" id="mode-badge">تجريبي</span>
+    </div>
+    <button type="button" class="icon-btn" id="btn-refresh">تحديث</button>
+  </header>
+
+  <main>
+    <!-- Devices Tab -->
+    <section class="tab-panel active" id="tab-devices">
+      <div id="devices-list"></div>
+    </section>
+
+    <!-- Annual Subscriptions Tab (Annual Build Only) -->
+    <section class="tab-panel" id="tab-subs">
+      <div class="stats" id="sub-stats"></div>
+
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">إضافة اشتراك سنوي (365 يوم)</span>
+        </div>
+        <form id="sub-form">
+          <div class="field">
+            <label for="sub-name">اسم العميل *</label>
+            <input id="sub-name" required placeholder="مثال: أحمد محمد" />
+          </div>
+          <div class="field">
+            <label for="sub-mac">MAC المشترك (اختياري)</label>
+            <input id="sub-mac" placeholder="AA:BB:CC:DD:EE:FF" dir="ltr" />
+          </div>
+          <div class="field">
+            <label for="sub-contact">هاتف / بريد للتواصل</label>
+            <input id="sub-contact" placeholder="01000000000" />
+          </div>
+          <div class="field">
+            <label for="sub-note">ملاحظة</label>
+            <input id="sub-note" placeholder="رقم إيصال أو ملاحظة" />
+          </div>
+          <label class="check-row">
+            <input type="checkbox" id="sub-paid" />
+            <span>تم تأكيد الدفع السنوي بالفعل</span>
+          </label>
+          <button type="submit" class="btn btn-primary">+ إضافة الاشتراك السنوي</button>
+        </form>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">العملاء</span>
+        </div>
+        <div class="filter-row" id="sub-filters" style="margin-bottom: 12px;">
+          <button type="button" class="filter-btn active" data-filter="all">الكل</button>
+          <button type="button" class="filter-btn" data-filter="pending_payment">بانتظار الدفع</button>
+          <button type="button" class="filter-btn" data-filter="active">مدفوع ونشط</button>
+          <button type="button" class="filter-btn" data-filter="expiring_soon">قريب الانتهاء</button>
+        </div>
+        <div id="subs-list" style="display:flex; flex-direction:column; gap:10px;"></div>
+      </div>
+    </section>
+
+    <!-- Settings Tab -->
+    <section class="tab-panel" id="tab-settings">
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">المظهر</span>
+        </div>
+        <div style="display:flex; gap:8px;">
+          <button type="button" class="btn-sm" id="theme-dark" style="flex:1; padding:10px;">Voltra Dark</button>
+          <button type="button" class="btn-sm" id="theme-light" style="flex:1; padding:10px;">Voltra Light</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">الاتصال بالسيرفر</span>
+        </div>
+        <form id="settings-form">
+          <label class="check-row">
+            <input type="checkbox" id="cfg-demo" />
+            <span>وضع العرض التجريبي (بدون سيرفر / بدون تسجيل دخول)</span>
+          </label>
+          <div class="field">
+            <label for="cfg-url">رابط سيرفر Voltra</label>
+            <input id="cfg-url" dir="ltr" placeholder="https://toi.ommeq.com" />
+          </div>
+          <div class="field">
+            <label for="cfg-token">Access Token (للاتصال الحقيقي)</label>
+            <input id="cfg-token" type="password" dir="ltr" placeholder="ضع الـ Bearer Token هنا" />
+          </div>
+          <button type="submit" class="btn btn-primary">حفظ الإعدادات وتحديث</button>
+        </form>
+        <p class="hint" style="margin-top:10px;">
+          في وضع العرض التجريبي تقدر تجرب كل المخارج والألوان فوراً. للتحكم الفعلي في الأجهزة، فعّل الحساب بوضع Token صالح ثم ألغِ تفعيل وضع العرض التجريبي.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <nav class="bottom-nav">
+    <button type="button" class="nav-btn active" data-tab="devices">الأجهزة</button>
+    <button type="button" class="nav-btn" data-tab="subs" id="nav-subs">الاشتراكات</button>
+    <button type="button" class="nav-btn" data-tab="settings">الإعدادات</button>
+  </nav>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
